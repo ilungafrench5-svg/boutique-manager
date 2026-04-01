@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: boutique-manager
+    runtime: node
+    buildCommand: npm install
+    startCommand: node server/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DB_HOST
+        fromDatabase:
+          name: boutique-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: boutique-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: boutique-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: boutique-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: boutique-db
+          property: password
+
+databases:
+  - name: boutique-db
+    databaseName: boutique_manager
+    user: boutique
