@@ -3,6 +3,7 @@ const { v4: uuidv4 } = require('uuid');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { JWT_SECRET } = require('../middleware/auth');
+const { sendWelcomeEmail } = require('../services/mailer');
 const router = express.Router();
 
 // POST /api/tenants/register — Inscription d'un nouveau business
@@ -44,6 +45,7 @@ router.post('/register', async (req, res) => {
       user: { id: userId, email, name: ownerName || email, role: 'admin', shopId, tenantId },
       tenant: { id: tenantId, name: businessName, plan: 'trial' }
     });
+    sendWelcomeEmail({ to: email, name: ownerName || email, businessName });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 

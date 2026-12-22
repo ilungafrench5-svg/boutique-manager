@@ -10,6 +10,7 @@
     "pg": "^8.0.0",
     "jsonwebtoken": "^9.0.0",
     "bcryptjs": "^2.4.3",
+    "nodemailer": "^10.6.10",
     "cors": "^2.8.5",
     "uuid": "^9.0.0"
   }
